@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyVisa Pro — Flights & Visa Consultation</title>
+  <meta name="description" content="Premium flight ticketing and visa consultation services. Over 10,000+ visas approved. IATA certified. 24/7 support." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter + Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    /* ── Tailwind custom theme extension ── */
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ocean:  { DEFAULT: '#0D3B6E', light: '#1A5799', dark: '#092B52' },
+            gold:   { DEFAULT: '#D4A017', light: '#F0BC2E', dark: '#A87D0F' },
+            slate:  { soft: '#F4F7FB', mid: '#E8EEF6' },
+          },
+          fontFamily: {
+            sans:    ['Inter', 'sans-serif'],
+            display: ['Montserrat', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ── Global resets & helpers ── */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-family: 'Inter', sans-serif; }
+
+    /* Smooth underline animation for nav links */
+    .nav-link {
+      position: relative;
+      padding-bottom: 2px;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: #D4A017;
+      transition: width .25s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+
+    /* Hero gradient overlay */
+    .hero-overlay {
+      background: linear-gradient(135deg, rgba(13,59,110,.88) 0%, rgba(9,43,82,.72) 60%, rgba(13,59,110,.40) 100%);
+    }
+
+    /* Tab active state */
+    .tab-btn.active {
+      background-color: #D4A017;
+      color: #fff;
+    }
+
+    /* Testimonial slider — hide all slides by default */
+    .testimonial-slide { display: none; }
+    .testimonial-slide.active { display: block; }
+
+    /* Accordion panel */
+    .accordion-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .35s ease, padding .25s ease;
+    }
+    .accordion-body.open {
+      max-height: 400px;
+    }
+
+    /* Card hover lift */
+    .lift { transition: transform .25s ease, box-shadow .25s ease; }
+    .lift:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(13,59,110,.15); }
+
+    /* Gold shimmer button */
+    .btn-gold {
+      background: linear-gradient(135deg, #D4A017 0%, #F0BC2E 50%, #D4A017 100%);
+      background-size: 200% auto;
+      transition: background-position .4s ease, transform .2s ease, box-shadow .2s ease;
+    }
+    .btn-gold:hover {
+      background-position: right center;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(212,160,23,.45);
+    }
+
+    /* Scrollbar styling */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #F4F7FB; }
+    ::-webkit-scrollbar-thumb { background: #1A5799; border-radius: 3px; }
+  </style>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+
+<!-- ════════════════════════════════════════════════
+     NAVIGATION
+════════════════════════════════════════════════ -->
+<header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-ocean/95 backdrop-blur-sm shadow-lg">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 lg:h-18">
+
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2 flex-shrink-0">
+        <div class="w-9 h-9 rounded-full bg-gold flex items-center justify-center">
+          <!-- Airplane icon (inline SVG) -->
+          <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>
+          </svg>
+        </div>
+        <span class="font-display font-800 text-xl text-white tracking-tight">Sky<span class="text-gold">Visa</span> Pro</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-8">
+        <!-- Services dropdown -->
+        <div class="relative group">
+          <button class="nav-link flex items-center gap-1 text-sm font-medium text-white/90 hover:text-gold transition-colors">
+            Services
+            <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <!-- Dropdown panel -->
+          <div class="absolute top-full left-0 mt-2 w-52 bg-white rounded-xl shadow-2xl py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 translate-y-1 group-hover:translate-y-0">
+            <a href="#services" class="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-slate-soft hover:text-ocean transition-colors">
+              <span class="text-lg">✈️</span> Flight Ticketing
+            </a>
+            <a href="#visas" class="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-slate-soft hover:text-ocean transition-colors">
+              <span class="text-lg">🛂</span> Visa Processing
+            </a>
+            <a href="#services" class="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-slate-soft hover:text-ocean transition-colors">
+              <span class="text-lg">💼</span> Corporate Travel
+            </a>
+          </div>
+        </div>
+
+        <a href="#testimonials" class="nav-link text-sm font-medium text-white/90 hover:text-gold transition-colors">Reviews</a>
+        <a href="#faq"          class="nav-link text-sm font-medium text-white/90 hover:text-gold transition-colors">FAQ</a>
+        <a href="#footer"       class="nav-link text-sm font-medium text-white/90 hover:text-gold transition-colors">Contact</a>
+      </nav>
+
+      <!-- CTA + Mobile toggle -->
+      <div class="flex items-center gap-3">
+        <a href="#hero-search" class="hidden sm:inline-flex btn-gold text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow-md">
+          Book Consultation
+        </a>
+        <!-- Hamburger -->
+        <button id="menu-toggle" class="lg:hidden text-white p-2 rounded-lg hover:bg-white/10 transition-colors" aria-label="Toggle menu">
+          <svg id="icon-open"  class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile menu panel -->
+  <div id="mobile-menu" class="hidden lg:hidden bg-ocean border-t border-white/10">
+    <div class="px-4 py-4 space-y-1">
+      <p class="text-xs font-semibold text-white/50 uppercase tracking-wider px-3 mb-2">Services</p>
+      <a href="#services" class="block px-3 py-2 rounded-lg text-white/90 hover:bg-white/10 text-sm transition-colors">✈️ Flight Ticketing</a>
+      <a href="#visas"    class="block px-3 py-2 rounded-lg text-white/90 hover:bg-white/10 text-sm transition-colors">🛂 Visa Processing</a>
+      <a href="#services" class="block px-3 py-2 rounded-lg text-white/90 hover:bg-white/10 text-sm transition-colors">💼 Corporate Travel</a>
+      <hr class="border-white/10 my-3"/>
+      <a href="#testimonials" class="block px-3 py-2 rounded-lg text-white/90 hover:bg-white/10 text-sm transition-colors">Reviews</a>
+      <a href="#faq"          class="block px-3 py-2 rounded-lg text-white/90 hover:bg-white/10 text-sm transition-colors">FAQ</a>
+      <a href="#footer"       class="block px-3 py-2 rounded-lg text-white/90 hover:bg-white/10 text-sm transition-colors">Contact</a>
+      <a href="#hero-search" class="block mt-3 btn-gold text-center text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow-md">
+        Book Consultation
+      </a>
+    </div>
+  </div>
+</header>
+
+
+<!-- ════════════════════════════════════════════════
+     HERO SECTION
+════════════════════════════════════════════════ -->
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
+
+  <!-- Background image via Unsplash -->
+  <img
+    src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1920&q=80"
+    alt="Aerial view of airplane flying above clouds"
+    class="absolute inset-0 w-full h-full object-cover object-center"
+  />
+  <!-- Gradient overlay -->
+  <div class="absolute inset-0 hero-overlay"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
+
+    <!-- Social proof badge -->
+    <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/25 text-white text-xs sm:text-sm font-medium px-4 py-2 rounded-full mb-6">
+      <span class="text-gold text-base">★★★★★</span>
+      Over <strong>10,000+</strong> Visas Approved &nbsp;·&nbsp; IATA Certified
+    </div>
+
+    <!-- Headline -->
+    <h1 class="font-display font-900 text-4xl sm:text-5xl lg:text-6xl xl:text-7xl text-white leading-tight mb-4">
+      The World,&nbsp;<span class="text-gold">Simplified.</span>
+      <br class="hidden sm:block"/>
+      <span class="text-3xl sm:text-4xl lg:text-5xl font-700 text-white/90">Flights &amp; Visas Handled by Experts</span>
+    </h1>
+
+    <p class="text-white/80 text-base sm:text-lg max-w-2xl mx-auto mb-10">
+      From last-minute flights to complex multi-entry visas — our certified consultants make global travel effortless, affordable, and stress-free.
+    </p>
+
+    <!-- ── Search / Inquiry Widget ── -->
+    <div id="hero-search" class="max-w-3xl mx-auto bg-white rounded-2xl shadow-2xl overflow-hidden">
+
+      <!-- Tabs -->
+      <div class="flex border-b border-gray-100">
+        <button data-tab="flights" class="tab-btn active flex-1 py-4 text-sm font-semibold text-gray-600 flex items-center justify-center gap-2 transition-all rounded-tl-2xl">
+          ✈️ Book Flights
+        </button>
+        <button data-tab="visa" class="tab-btn flex-1 py-4 text-sm font-semibold text-gray-600 flex items-center justify-center gap-2 transition-all rounded-tr-2xl">
+          🛂 Apply for Visa
+        </button>
+      </div>
+
+      <!-- Tab: Flights -->
+      <div id="tab-flights" class="tab-panel p-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="lg:col-span-2 flex flex-col gap-1">
+            <label class="text-xs font-semibold text-gray-500 uppercase tracking-wider">From</label>
+            <input type="text" placeholder="Origin City / Airport" class="border border-gray-200 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-ocean/30 focus:border-ocean transition" />
+          </div>
+          <div class="lg:col-span-2 flex flex-col gap-1">
+            <label class="text-xs font-semibold text-gray-500 uppercase tracking-wider">To</label>
+            <input type="text" placeholder="Destination City / Airport" class="border border-gray-200 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-ocean/30 focus:border-ocean transition" />
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Departure</label>
+            <input type="date" class="border border-gray-200 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-ocean/30 focus:border-ocean transition" />
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Return</label>
+            <input type="date" class="border border-gray-200 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-ocean/30 focus:border-ocean transition" />
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Passengers</label>
+            <select class="border border-gray-200 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-ocean/30 focus:border-ocean transition bg-white">
+              <option>1 Adult</option>
+              <option>2 Adults</option>
+              <option>3+ / Group</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Class</label>
+            <select class="border border-gray-200 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-ocean/30 focus:border-ocean transition bg-white">
+              <option>Economy</option>
+              <option>Business</option>
+              <option>First Class</option>
+            </select>
+          </div>
+        </div>
+        <button class="mt-5 w-full btn-gold text-white font-semibold py-3.5 rounded-xl text-base shadow-lg">
+          🔍 Search Flights
+        </button>
+      </div>
+
+      <!-- Tab: Visa -->
+      <div id="tab-visa" class="tab-panel hidden p-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="flex flex-col gap-1">
+            <label class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Nationality</label>
+            <input type="text" placeholder="Your Passport Country" class="border border-gray-200 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-ocean/30 focus:border-ocean transition" />
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Destination</label>
+            <select class="border border-gray-200 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-ocean/30 focus:border-ocean transition bg-white">
+              <option value="">Select Country</option>
+              <option>Schengen Area (Europe)</option>
+              <option>United States</option>
+              <option>United Kingdom</option>
+              <option>Canada</option>
+              <option>Australia</option>
+              <option>UAE / Dubai</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Visa Type</label>
+            <select class="border border-gray-200 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-ocean/30 focus:border-ocean transition bg-white">
+              <option>Tourist</option>
+              <option>Business</option>
+              <option>Student</option>
+              <option>Family / Dependent</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Travel Date</label>
+            <input type="date" class="border border-gray-200 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-ocean/30 focus:border-ocean transition" />
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Full Name</label>
+            <input type="text" placeholder="As on Passport" class="border border-gray-200 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-ocean/30 focus:border-ocean transition" />
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="text-xs font-semibold text-gray-500 uppercase tracking-wider">WhatsApp / Phone</label>
+            <input type="tel" placeholder="+1 234 567 8900" class="border border-gray-200 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-ocean/30 focus:border-ocean transition" />
+          </div>
+        </div>
+        <button class="mt-5 w-full btn-gold text-white font-semibold py-3.5 rounded-xl text-base shadow-lg">
+          📋 Request Visa Consultation
+        </button>
+      </div>
+    </div>
+
+    <!-- Quick trust row -->
+    <div class="flex flex-wrap justify-center gap-6 mt-8 text-white/75 text-xs sm:text-sm">
+      <span class="flex items-center gap-1.5">✅ No Hidden Fees</span>
+      <span class="flex items-center gap-1.5">✅ 24/7 Expert Support</span>
+      <span class="flex items-center gap-1.5">✅ 98% Visa Approval Rate</span>
+    </div>
+  </div>
+
+  <!-- Wave separator -->
+  <div class="absolute bottom-0 inset-x-0">
+    <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" class="w-full h-12 sm:h-16">
+      <path d="M0 60L1440 0V60H0Z" fill="white"/>
+    </svg>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════
+     FEATURE GRID — CORE SERVICES
+════════════════════════════════════════════════ -->
+<section id="services" class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Section header -->
+    <div class="text-center mb-14">
+      <span class="inline-block text-gold font-semibold text-sm uppercase tracking-widest mb-3">What We Do</span>
+      <h2 class="font-display font-800 text-3xl sm:text-4xl text-ocean">Everything You Need, Under One Roof</h2>
+      <p class="mt-3 text-gray-500 max-w-xl mx-auto">From affordable economy seats to complex multi-entry visas — we handle it all with precision and care.</p>
+    </div>
+
+    <!-- 4-card grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+      <!-- Card 1 -->
+      <div class="lift bg-slate-soft rounded-2xl p-6 border border-slate-mid">
+        <div class="w-14 h-14 bg-ocean rounded-xl flex items-center justify-center mb-5 text-2xl shadow-md">✈️</div>
+        <h3 class="font-display font-700 text-lg text-ocean mb-2">Worldwide Flight Ticketing</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Access 500+ airlines globally. Best-price guarantees, flexible rebooking, and group fares for teams of any size.</p>
+        <a href="#hero-search" class="mt-4 inline-flex items-center text-gold font-semibold text-sm hover:gap-2 transition-all gap-1">Book Now →</a>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="lift bg-slate-soft rounded-2xl p-6 border border-slate-mid">
+        <div class="w-14 h-14 bg-ocean rounded-xl flex items-center justify-center mb-5 text-2xl shadow-md">🛂</div>
+        <h3 class="font-display font-700 text-lg text-ocean mb-2">Tourist &amp; Business Visa</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Expert preparation of your complete application dossier. We handle Schengen, US, UK, Canada, Australia, and 80+ countries.</p>
+        <a href="#visas" class="mt-4 inline-flex items-center text-gold font-semibold text-sm hover:gap-2 transition-all gap-1">Explore Destinations →</a>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="lift bg-slate-soft rounded-2xl p-6 border border-slate-mid">
+        <div class="w-14 h-14 bg-ocean rounded-xl flex items-center justify-center mb-5 text-2xl shadow-md">💼</div>
+        <h3 class="font-display font-700 text-lg text-ocean mb-2">Corporate Travel Management</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Dedicated account managers for businesses. Monthly reporting, policy compliance, and negotiated corporate rates.</p>
+        <a href="#footer" class="mt-4 inline-flex items-center text-gold font-semibold text-sm hover:gap-2 transition-all gap-1">Contact Sales →</a>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="lift bg-slate-soft rounded-2xl p-6 border border-slate-mid">
+        <div class="w-14 h-14 bg-ocean rounded-xl flex items-center justify-center mb-5 text-2xl shadow-md">🛡️</div>
+        <h3 class="font-display font-700 text-lg text-ocean mb-2">24/7 Priority Support</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Live chat, WhatsApp, and phone support around the clock. Emergency rebooking and real-time visa tracking included.</p>
+        <a href="https://wa.me/12345678900" class="mt-4 inline-flex items-center text-gold font-semibold text-sm hover:gap-2 transition-all gap-1">WhatsApp Us →</a>
+      </div>
+
+    </div>
+
+    <!-- Stats row -->
+    <div class="mt-16 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+      <div class="py-6 px-4 bg-ocean rounded-2xl text-white">
+        <p class="font-display font-900 text-3xl text-gold">10K+</p>
+        <p class="text-sm text-white/75 mt-1">Visas Approved</p>
+      </div>
+      <div class="py-6 px-4 bg-ocean rounded-2xl text-white">
+        <p class="font-display font-900 text-3xl text-gold">98%</p>
+        <p class="text-sm text-white/75 mt-1">Approval Rate</p>
+      </div>
+      <div class="py-6 px-4 bg-ocean rounded-2xl text-white">
+        <p class="font-display font-900 text-3xl text-gold">80+</p>
+        <p class="text-sm text-white/75 mt-1">Countries Covered</p>
+      </div>
+      <div class="py-6 px-4 bg-ocean rounded-2xl text-white">
+        <p class="font-display font-900 text-3xl text-gold">15Y</p>
+        <p class="text-sm text-white/75 mt-1">Industry Experience</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════
+     VISA DESTINATION HIGHLIGHTS
+════════════════════════════════════════════════ -->
+<section id="visas" class="py-20 bg-slate-soft">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="text-center mb-14">
+      <span class="inline-block text-gold font-semibold text-sm uppercase tracking-widest mb-3">Popular Destinations</span>
+      <h2 class="font-display font-800 text-3xl sm:text-4xl text-ocean">Visa Processing for Top Destinations</h2>
+      <p class="mt-3 text-gray-500 max-w-xl mx-auto">Transparent pricing, realistic timelines, and a near-perfect approval record across all major visa jurisdictions.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+      <!-- Destination Card 1 — Schengen -->
+      <div class="lift group bg-white rounded-2xl overflow-hidden shadow-md border border-slate-mid">
+        <div class="relative h-44 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=600&q=75" alt="Paris, Schengen" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-ocean/70 to-transparent"></div>
+          <span class="absolute top-3 right-3 text-xl">🇪🇺</span>
+          <p class="absolute bottom-3 left-4 font-display font-700 text-white text-lg">Schengen Area</p>
+        </div>
+        <div class="p-4">
+          <div class="flex justify-between items-center mb-2 text-sm">
+            <span class="text-gray-500">Processing</span>
+            <span class="font-semibold text-ocean">10–15 Working Days</span>
+          </div>
+          <div class="flex justify-between items-center mb-4 text-sm">
+            <span class="text-gray-500">Starting from</span>
+            <span class="font-display font-700 text-gold text-lg">$149</span>
+          </div>
+          <a href="#hero-search" class="block text-center btn-gold text-white text-xs font-semibold py-2 rounded-lg">Apply Now</a>
+        </div>
+      </div>
+
+      <!-- Destination Card 2 — USA -->
+      <div class="lift group bg-white rounded-2xl overflow-hidden shadow-md border border-slate-mid">
+        <div class="relative h-44 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1485738422979-f5c462d49f74?w=600&q=75" alt="New York, USA" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-ocean/70 to-transparent"></div>
+          <span class="absolute top-3 right-3 text-xl">🇺🇸</span>
+          <p class="absolute bottom-3 left-4 font-display font-700 text-white text-lg">United States</p>
+        </div>
+        <div class="p-4">
+          <div class="flex justify-between items-center mb-2 text-sm">
+            <span class="text-gray-500">Processing</span>
+            <span class="font-semibold text-ocean">3–8 Weeks</span>
+          </div>
+          <div class="flex justify-between items-center mb-4 text-sm">
+            <span class="text-gray-500">Starting from</span>
+            <span class="font-display font-700 text-gold text-lg">$199</span>
+          </div>
+          <a href="#hero-search" class="block text-center btn-gold text-white text-xs font-semibold py-2 rounded-lg">Apply Now</a>
+        </div>
+      </div>
+
+      <!-- Destination Card 3 — UK -->
+      <div class="lift group bg-white rounded-2xl overflow-hidden shadow-md border border-slate-mid">
+        <div class="relative h-44 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=600&q=75" alt="London, UK" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-ocean/70 to-transparent"></div>
+          <span class="absolute top-3 right-3 text-xl">🇬🇧</span>
+          <p class="absolute bottom-3 left-4 font-display font-700 text-white text-lg">United Kingdom</p>
+        </div>
+        <div class="p-4">
+          <div class="flex justify-between items-center mb-2 text-sm">
+            <span class="text-gray-500">Processing</span>
+            <span class="font-semibold text-ocean">15 Working Days</span>
+          </div>
+          <div class="flex justify-between items-center mb-4 text-sm">
+            <span class="text-gray-500">Starting from</span>
+            <span class="font-display font-700 text-gold text-lg">$179</span>
+          </div>
+          <a href="#hero-search" class="block text-center btn-gold text-white text-xs font-semibold py-2 rounded-lg">Apply Now</a>
+        </div>
+      </div>
+
+      <!-- Destination Card 4 — Canada -->
+      <div class="lift group bg-white rounded-2xl overflow-hidden shadow-md border border-slate-mid">
+        <div class="relative h-44 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1517935706615-2717063c2225?w=600&q=75" alt="Toronto, Canada" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-ocean/70 to-transparent"></div>
+          <span class="absolute top-3 right-3 text-xl">🇨🇦</span>
+          <p class="absolute bottom-3 left-4 font-display font-700 text-white text-lg">Canada</p>
+        </div>
+        <div class="p-4">
+          <div class="flex justify-between items-center mb-2 text-sm">
+            <span class="text-gray-500">Processing</span>
+            <span class="font-semibold text-ocean">4–8 Weeks</span>
+          </div>
+          <div class="flex justify-between items-center mb-4 text-sm">
+            <span class="text-gray-500">Starting from</span>
+            <span class="font-display font-700 text-gold text-lg">$189</span>
+          </div>
+          <a href="#hero-search" class="block text-center btn-gold text-white text-xs font-semibond py-2 rounded-lg">Apply Now</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- View all destinations CTA -->
+    <div class="text-center mt-10">
+      <a href="#footer" class="inline-flex items-center gap-2 border-2 border-ocean text-ocean font-semibold px-6 py-3 rounded-full hover:bg-ocean hover:text-white transition-all text-sm">
+        View All 80+ Destinations &nbsp;→
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════
+     HOW IT WORKS — PROCESS STEPS
+════════════════════════════════════════════════ -->
+<section class="py-20 bg-ocean">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-14">
+      <span class="inline-block text-gold font-semibold text-sm uppercase tracking-widest mb-3">Simple Process</span>
+      <h2 class="font-display font-800 text-3xl sm:text-4xl text-white">Your Visa in 4 Easy Steps</h2>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <!-- Step -->
+      <div class="text-center">
+        <div class="w-16 h-16 rounded-full bg-gold/20 border-2 border-gold flex items-center justify-center text-gold font-display font-900 text-2xl mx-auto mb-4">1</div>
+        <h3 class="font-display font-700 text-white text-lg mb-2">Book Consultation</h3>
+        <p class="text-white/65 text-sm">Fill the form above. Our expert contacts you within 2 hours.</p>
+      </div>
+      <div class="text-center">
+        <div class="w-16 h-16 rounded-full bg-gold/20 border-2 border-gold flex items-center justify-center text-gold font-display font-900 text-2xl mx-auto mb-4">2</div>
+        <h3 class="font-display font-700 text-white text-lg mb-2">Submit Documents</h3>
+        <p class="text-white/65 text-sm">We provide a personalized checklist and review every page.</p>
+      </div>
+      <div class="text-center">
+        <div class="w-16 h-16 rounded-full bg-gold/20 border-2 border-gold flex items-center justify-center text-gold font-display font-900 text-2xl mx-auto mb-4">3</div>
+        <h3 class="font-display font-700 text-white text-lg mb-2">We File &amp; Track</h3>
+        <p class="text-white/65 text-sm">We submit your application and send real-time status updates.</p>
+      </div>
+      <div class="text-center">
+        <div class="w-16 h-16 rounded-full bg-gold/20 border-2 border-gold flex items-center justify-center text-gold font-display font-900 text-2xl mx-auto mb-4">4</div>
+        <h3 class="font-display font-700 text-white text-lg mb-2">Collect &amp; Travel</h3>
+        <p class="text-white/65 text-sm">Receive your visa. Pack your bags. We'll be here when you return.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════
+     TESTIMONIALS
+════════════════════════════════════════════════ -->
+<section id="testimonials" class="py-20 bg-white">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="text-center mb-12">
+      <span class="inline-block text-gold font-semibold text-sm uppercase tracking-widest mb-3">Real Stories</span>
+      <h2 class="font-display font-800 text-3xl sm:text-4xl text-ocean">What Our Clients Say</h2>
+    </div>
+
+    <!-- Slider container -->
+    <div class="relative bg-slate-soft rounded-3xl p-8 sm:p-12 shadow-lg border border-slate-mid">
+
+      <!-- Slide 1 -->
+      <div class="testimonial-slide active text-center">
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&q=80&fit=crop&crop=face" alt="Sarah Johnson" class="w-16 h-16 rounded-full mx-auto object-cover ring-4 ring-gold/30 mb-4"/>
+        <div class="text-gold text-xl mb-3">★★★★★</div>
+        <blockquote class="text-gray-700 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto italic mb-5">
+          "I needed a US B1/B2 visa urgently for a business meeting. SkyVisa Pro had my application filed within 24 hours and I received my visa in just 3 weeks. Absolutely exceptional service — I won't use anyone else."
+        </blockquote>
+        <p class="font-semibold text-ocean">Sarah Johnson</p>
+        <p class="text-sm text-gray-400">Marketing Director · London, UK → New York, USA</p>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="testimonial-slide text-center">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&q=80&fit=crop&crop=face" alt="Ahmed Al-Rashid" class="w-16 h-16 rounded-full mx-auto object-cover ring-4 ring-gold/30 mb-4"/>
+        <div class="text-gold text-xl mb-3">★★★★★</div>
+        <blockquote class="text-gray-700 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto italic mb-5">
+          "Got my Schengen visa for a family vacation to France and Italy. The document checklist was crystal clear, and their team caught an error in my bank statement before submission. Saved us from rejection. Highly recommended!"
+        </blockquote>
+        <p class="font-semibold text-ocean">Ahmed Al-Rashid</p>
+        <p class="text-sm text-gray-400">Software Engineer · Dubai, UAE → Paris, France</p>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="testimonial-slide text-center">
+        <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=120&q=80&fit=crop&crop=face" alt="Priya Sharma" class="w-16 h-16 rounded-full mx-auto object-cover ring-4 ring-gold/30 mb-4"/>
+        <div class="text-gold text-xl mb-3">★★★★★</div>
+        <blockquote class="text-gray-700 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto italic mb-5">
+          "Our entire office team of 12 needed Canada visas for a conference. They handled the whole group seamlessly — individual document reviews, embassy appointments, and constant updates. All 12 approved. Unreal."
+        </blockquote>
+        <p class="font-semibold text-ocean">Priya Sharma</p>
+        <p class="text-sm text-gray-400">HR Manager · Mumbai, India → Toronto, Canada</p>
+      </div>
+
+      <!-- Navigation dots -->
+      <div class="flex justify-center gap-2 mt-8">
+        <button class="dot-btn w-3 h-3 rounded-full bg-gold transition-all" data-slide="0"></button>
+        <button class="dot-btn w-3 h-3 rounded-full bg-gray-300 transition-all" data-slide="1"></button>
+        <button class="dot-btn w-3 h-3 rounded-full bg-gray-300 transition-all" data-slide="2"></button>
+      </div>
+
+      <!-- Prev / Next arrows -->
+      <button id="slide-prev" class="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-white rounded-full shadow-md flex items-center justify-center text-ocean hover:bg-ocean hover:text-white transition-all">
+        ‹
+      </button>
+      <button id="slide-next" class="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-white rounded-full shadow-md flex items-center justify-center text-ocean hover:bg-ocean hover:text-white transition-all">
+        ›
+      </button>
+    </div>
+
+    <!-- Trust badges row -->
+    <div class="mt-14 grid grid-cols-2 sm:grid-cols-4 gap-4">
+      <div class="flex flex-col items-center gap-2 py-5 px-4 bg-slate-soft rounded-2xl border border-slate-mid text-center">
+        <span class="text-3xl">🏆</span>
+        <p class="font-semibold text-ocean text-xs">IATA Certified Agency</p>
+      </div>
+      <div class="flex flex-col items-center gap-2 py-5 px-4 bg-slate-soft rounded-2xl border border-slate-mid text-center">
+        <span class="text-3xl">🔒</span>
+        <p class="font-semibold text-ocean text-xs">SSL Secure Payments</p>
+      </div>
+      <div class="flex flex-col items-center gap-2 py-5 px-4 bg-slate-soft rounded-2xl border border-slate-mid text-center">
+        <span class="text-3xl">🌐</span>
+        <p class="font-semibold text-ocean text-xs">80+ Countries Covered</p>
+      </div>
+      <div class="flex flex-col items-center gap-2 py-5 px-4 bg-slate-soft rounded-2xl border border-slate-mid text-center">
+        <span class="text-3xl">📞</span>
+        <p class="font-semibold text-ocean text-xs">24/7 Dedicated Support</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════
+     FAQ ACCORDION
+════════════════════════════════════════════════ -->
+<section id="faq" class="py-20 bg-slate-soft">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6">
+
+    <div class="text-center mb-12">
+      <span class="inline-block text-gold font-semibold text-sm uppercase tracking-widest mb-3">Common Questions</span>
+      <h2 class="font-display font-800 text-3xl sm:text-4xl text-ocean">Frequently Asked Questions</h2>
+    </div>
+
+    <div class="space-y-4" id="accordion">
+
+      <!-- Panel 1 -->
+      <div class="accordion-item bg-white rounded-2xl shadow-sm border border-slate-mid overflow-hidden">
+        <button class="accordion-toggle w-full flex items-center justify-between px-6 py-5 text-left font-semibold text-ocean hover:text-ocean/80 transition-colors">
+          <span>How long does a Schengen visa take to process?</span>
+          <svg class="accordion-icon w-5 h-5 flex-shrink-0 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div class="accordion-body px-6 text-sm text-gray-600 leading-relaxed">
+          <p class="pb-5">Standard Schengen processing takes <strong>10–15 working days</strong> once the consulate receives your complete application. With our express service and premium appointment slots, we often achieve results in 7–10 working days. We recommend applying at least 4 weeks before your travel date to allow for any embassy delays beyond our control.</p>
+        </div>
+      </div>
+
+      <!-- Panel 2 -->
+      <div class="accordion-item bg-white rounded-2xl shadow-sm border border-slate-mid overflow-hidden">
+        <button class="accordion-toggle w-full flex items-center justify-between px-6 py-5 text-left font-semibold text-ocean hover:text-ocean/80 transition-colors">
+          <span>Can I book a flight ticket without paying the full amount upfront?</span>
+          <svg class="accordion-icon w-5 h-5 flex-shrink-0 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div class="accordion-body px-6 text-sm text-gray-600 leading-relaxed">
+          <p class="pb-5">Yes. We offer <strong>flight ticket holds</strong> (also known as "dummy tickets" for visa purposes) and installment-friendly booking options with select partner airlines. A 30% deposit secures your booking for up to 72 hours. Full payment is required at least 7 days before departure. Contact our team for group and corporate payment plans.</p>
+        </div>
+      </div>
+
+      <!-- Panel 3 -->
+      <div class="accordion-item bg-white rounded-2xl shadow-sm border border-slate-mid overflow-hidden">
+        <button class="accordion-toggle w-full flex items-center justify-between px-6 py-5 text-left font-semibold text-ocean hover:text-ocean/80 transition-colors">
+          <span>What documents do I need for a US tourist visa (B1/B2)?</span>
+          <svg class="accordion-icon w-5 h-5 flex-shrink-0 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div class="accordion-body px-6 text-sm text-gray-600 leading-relaxed">
+          <div class="pb-5">
+            <p class="mb-2">A standard US B1/B2 application requires:</p>
+            <ul class="list-disc list-inside space-y-1 text-gray-600">
+              <li>Valid passport (6+ months validity beyond your travel date)</li>
+              <li>Completed DS-160 online application form</li>
+              <li>Recent passport-size photos (white background, USCIS spec)</li>
+              <li>Interview appointment confirmation letter</li>
+              <li>Bank statements (6 months), employment/income proof</li>
+              <li>Travel itinerary and accommodation evidence</li>
+            </ul>
+            <p class="mt-2">Our consultants create a <em>personalized</em> checklist based on your profile and employment status — we know exactly what the embassy looks for.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 4 -->
+      <div class="accordion-item bg-white rounded-2xl shadow-sm border border-slate-mid overflow-hidden">
+        <button class="accordion-toggle w-full flex items-center justify-between px-6 py-5 text-left font-semibold text-ocean hover:text-ocean/80 transition-colors">
+          <span>What happens if my visa application is rejected?</span>
+          <svg class="accordion-icon w-5 h-5 flex-shrink-0 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div class="accordion-body px-6 text-sm text-gray-600 leading-relaxed">
+          <p class="pb-5">Our <strong>98% approval rate</strong> means rejections are rare, but they do happen. If your visa is rejected despite our complete document preparation, we offer a <strong>free re-application advisory session</strong> and will review the refusal letter to identify the exact cause. In many cases, a stronger supporting document package or a letter of explanation resolves the issue on the second attempt. We do not charge a second consultation fee in these circumstances.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════
+     FINAL CTA BANNER
+════════════════════════════════════════════════ -->
+<section class="relative py-20 overflow-hidden">
+  <img src="https://images.unsplash.com/photo-1530521954074-e64f6810b32d?w=1920&q=80" alt="Couple at airport" class="absolute inset-0 w-full h-full object-cover"/>
+  <div class="absolute inset-0 bg-ocean/85"></div>
+  <div class="relative z-10 max-w-3xl mx-auto text-center px-4">
+    <h2 class="font-display font-900 text-3xl sm:text-5xl text-white mb-4">Ready to Travel the World?</h2>
+    <p class="text-white/80 text-base sm:text-lg mb-8">Get a free consultation today. Our experts will map out your visa requirements and find you the best flight deals.</p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="#hero-search" class="btn-gold text-white font-bold px-8 py-4 rounded-full shadow-xl text-base">
+        Book Free Consultation
+      </a>
+      <a href="https://wa.me/12345678900" class="flex items-center justify-center gap-2 bg-white/15 border border-white/30 text-white font-semibold px-8 py-4 rounded-full hover:bg-white/25 transition-all text-base">
+        💬 WhatsApp Us
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════ -->
+<footer id="footer" class="bg-ocean-dark pt-16 pb-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- 4-column grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+
+      <!-- Column 1 — Brand -->
+      <div>
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-9 h-9 rounded-full bg-gold flex items-center justify-center text-white text-sm font-bold">✈</div>
+          <span class="font-display font-800 text-xl text-white">Sky<span class="text-gold">Visa</span> Pro</span>
+        </div>
+        <p class="text-white/60 text-sm leading-relaxed mb-5">
+          Premium flight ticketing and visa consultation services trusted by 10,000+ travelers worldwide since 2009.
+        </p>
+        <div class="flex gap-3">
+          <!-- Social icons (inline SVG for zero dependencies) -->
+          <a href="#" aria-label="Facebook" class="w-9 h-9 bg-white/10 rounded-lg flex items-center justify-center text-white/70 hover:bg-gold hover:text-white transition-all text-sm">f</a>
+          <a href="#" aria-label="Instagram" class="w-9 h-9 bg-white/10 rounded-lg flex items-center justify-center text-white/70 hover:bg-gold hover:text-white transition-all text-sm">in</a>
+          <a href="#" aria-label="Twitter/X" class="w-9 h-9 bg-white/10 rounded-lg flex items-center justify-center text-white/70 hover:bg-gold hover:text-white transition-all text-sm">𝕏</a>
+          <a href="#" aria-label="LinkedIn" class="w-9 h-9 bg-white/10 rounded-lg flex items-center justify-center text-white/70 hover:bg-gold hover:text-white transition-all text-sm">Li</a>
+        </div>
+      </div>
+
+      <!-- Column 2 — Services -->
+      <div>
+        <h4 class="font-display font-700 text-white mb-4 text-sm uppercase tracking-widest">Services</h4>
+        <ul class="space-y-2.5 text-sm text-white/60">
+          <li><a href="#" class="hover:text-gold transition-colors">Flight Ticketing</a></li>
+          <li><a href="#" class="hover:text-gold transition-colors">Schengen Visa</a></li>
+          <li><a href="#" class="hover:text-gold transition-colors">US Visa (B1/B2)</a></li>
+          <li><a href="#" class="hover:text-gold transition-colors">UK Visa</a></li>
+          <li><a href="#" class="hover:text-gold transition-colors">Canada Visa</a></li>
+          <li><a href="#" class="hover:text-gold transition-colors">Corporate Travel</a></li>
+          <li><a href="#" class="hover:text-gold transition-colors">Group Bookings</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3 — Contact -->
+      <div>
+        <h4 class="font-display font-700 text-white mb-4 text-sm uppercase tracking-widest">Contact Us</h4>
+        <ul class="space-y-3 text-sm text-white/60">
+          <li class="flex items-start gap-3">
+            <span class="mt-0.5">📍</span>
+            <span>Suite 400, 1200 Bay Street<br/>Toronto, ON M5R 2A5, Canada</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <span>📞</span>
+            <a href="tel:+12345678900" class="hover:text-gold transition-colors">+1 (234) 567-8900</a>
+          </li>
+          <li class="flex items-center gap-3">
+            <span>📧</span>
+            <a href="mailto:hello@skyvisa.pro" class="hover:text-gold transition-colors">hello@skyvisa.pro</a>
+          </li>
+          <li class="flex items-center gap-3">
+            <span>💬</span>
+            <a href="https://wa.me/12345678900" class="hover:text-gold transition-colors">WhatsApp (24/7)</a>
+          </li>
+        </ul>
+        <div class="mt-5 text-xs text-white/40">
+          <p>🇨🇦 Toronto Office</p>
+          <p>🇬🇧 London Office — 30 St Mary Axe, EC3A 8EP</p>
+          <p>🇦🇪 Dubai Office — DIFC, Gate Village</p>
+        </div>
+      </div>
+
+      <!-- Column 4 — Newsletter -->
+      <div>
+        <h4 class="font-display font-700 text-white mb-4 text-sm uppercase tracking-widest">Stay Updated</h4>
+        <p class="text-white/60 text-sm mb-4">Get visa alerts, flight deals, and travel tips — zero spam, unsubscribe anytime.</p>
+        <form onsubmit="handleNewsletterSubmit(event)" class="flex flex-col gap-3">
+          <input
+            type="email"
+            placeholder="your@email.com"
+            required
+            class="w-full bg-white/10 border border-white/20 text-white placeholder-white/40 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold transition"
+          />
+          <button type="submit" class="btn-gold text-white text-sm font-semibold py-2.5 rounded-lg">
+            Subscribe Free →
+          </button>
+        </form>
+        <p id="newsletter-success" class="hidden text-gold text-xs mt-2">✅ Subscribed! Welcome aboard.</p>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-white/40">
+      <p>© 2025 SkyVisa Pro. All rights reserved. IATA Code: SVPX. Registered Travel Agency.</p>
+      <div class="flex gap-4">
+        <a href="#" class="hover:text-gold transition-colors">Privacy Policy</a>
+        <a href="#" class="hover:text-gold transition-colors">Terms of Service</a>
+        <a href="#" class="hover:text-gold transition-colors">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ════════════════════════════════════════════════
+     JAVASCRIPT — Navigation, Tabs, Slider, Accordion
+════════════════════════════════════════════════ -->
+<script>
+/* ── 1. STICKY NAVBAR: add drop-shadow once user scrolls ── */
+(function () {
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 20) {
+      navbar.classList.add('shadow-2xl');
+    } else {
+      navbar.classList.remove('shadow-2xl');
+    }
+  }, { passive: true });
+})();
+
+
+/* ── 2. MOBILE MENU TOGGLE ── */
+(function () {
+  const toggle = document.getElementById('menu-toggle');
+  const menu   = document.getElementById('mobile-menu');
+  const iconO  = document.getElementById('icon-open');
+  const iconC  = document.getElementById('icon-close');
+
+  toggle.addEventListener('click', () => {
+    const isOpen = !menu.classList.contains('hidden');
+    menu.classList.toggle('hidden', isOpen);
+    iconO.classList.toggle('hidden', !isOpen);
+    iconC.classList.toggle('hidden', isOpen);
+  });
+
+  // Close mobile menu on any link click
+  menu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      menu.classList.add('hidden');
+      iconO.classList.remove('hidden');
+      iconC.classList.add('hidden');
+    });
+  });
+})();
+
+
+/* ── 3. SEARCH TABS (Flights / Visa) ── */
+(function () {
+  const tabBtns   = document.querySelectorAll('.tab-btn');
+  const tabPanels = document.querySelectorAll('.tab-panel');
+
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.tab;
+
+      // Update button active states
+      tabBtns.forEach(b => b.classList.remove('active', 'text-white'));
+      btn.classList.add('active', 'text-white');
+
+      // Show correct panel
+      tabPanels.forEach(panel => {
+        panel.classList.toggle('hidden', !panel.id.includes(target));
+      });
+    });
+  });
+})();
+
+
+/* ── 4. TESTIMONIAL SLIDER ── */
+(function () {
+  const slides  = document.querySelectorAll('.testimonial-slide');
+  const dots    = document.querySelectorAll('.dot-btn');
+  let current   = 0;
+  let autoTimer;
+
+  function goTo(idx) {
+    slides[current].classList.remove('active');
+    dots[current].classList.replace('bg-gold', 'bg-gray-300');
+    current = (idx + slides.length) % slides.length;
+    slides[current].classList.add('active');
+    dots[current].classList.replace('bg-gray-300', 'bg-gold');
+  }
+
+  // Auto-advance every 5 seconds
+  function startAuto() {
+    autoTimer = setInterval(() => goTo(current + 1), 5000);
+  }
+  function stopAuto() {
+    clearInterval(autoTimer);
+  }
+
+  document.getElementById('slide-next').addEventListener('click', () => { stopAuto(); goTo(current + 1); startAuto(); });
+  document.getElementById('slide-prev').addEventListener('click', () => { stopAuto(); goTo(current - 1); startAuto(); });
+
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => { stopAuto(); goTo(Number(dot.dataset.slide)); startAuto(); });
+  });
+
+  startAuto();
+})();
+
+
+/* ── 5. FAQ ACCORDION ── */
+(function () {
+  const items = document.querySelectorAll('.accordion-item');
+
+  items.forEach(item => {
+    const toggle = item.querySelector('.accordion-toggle');
+    const body   = item.querySelector('.accordion-body');
+    const icon   = item.querySelector('.accordion-icon');
+
+    toggle.addEventListener('click', () => {
+      const isOpen = body.classList.contains('open');
+
+      // Close all panels
+      items.forEach(i => {
+        i.querySelector('.accordion-body').classList.remove('open');
+        i.querySelector('.accordion-icon').style.transform = 'rotate(0deg)';
+        i.querySelector('.accordion-toggle').classList.remove('text-gold');
+      });
+
+      // If it wasn't already open, open it
+      if (!isOpen) {
+        body.classList.add('open');
+        icon.style.transform = 'rotate(180deg)';
+        toggle.classList.add('text-gold');
+      }
+    });
+  });
+})();
+
+
+/* ── 6. NEWSLETTER FORM ── */
+function handleNewsletterSubmit(e) {
+  e.preventDefault();
+  const success = document.getElementById('newsletter-success');
+  e.target.reset();
+  success.classList.remove('hidden');
+  setTimeout(() => success.classList.add('hidden'), 5000);
+}
+</script>
+
+</body>
+</html>
